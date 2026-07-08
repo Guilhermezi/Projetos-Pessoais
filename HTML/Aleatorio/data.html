@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data</title>
+</head>
+<body>
+    
+    <ul>
+        <li id="1" data-pontos="6" data-equipe="audi">Gabriel</li>
+        <li id="2" data-pontos="70" data-equipe="Redbull">Max</li>
+    </ul>
+
+    <script>
+        
+        // exercicio 3: preciso de uma variavel fora do forEach pra ir
+        // somando os pontos de todo mundo. tem que comecar em 0,
+        // se deixar sem valor da NaN quando eu tentar somar depois
+        let somaPontos = 0;
+
+        // pego todos os <li> da pagina e vou passando um por um
+        document.querySelectorAll('li').forEach(liEl => {
+
+            // exercicio 1: em vez de logar o dataset inteiro (o objeto),
+            // vou pegar só o que interessa: o nome (textContent) e a equipe (dataset.equipe)
+            // pra ficar tipo "Gabriel pilota para a equipe audi"
+            console.log(liEl.textContent, "pilota para a equipe", liEl.dataset.equipe);
+
+            // exercicio 2: quero mudar o data-pontos só do Gabriel (id="1") pra "16"
+            
+            if (liEl.id === "1"){
+                
+                liEl.dataset.pontos = "16";
+            
+            }
+
+            // só pra conferir se realmente mudou
+            console.log("Após uma corrida", liEl.textContent, "tem", liEl.dataset.pontos, "pontos");
+
+            // exercicio 3 continuando: dataset.pontos vem como STRING, nao numero
+            // se eu nao usar parseInt aqui, o += vai concatenar texto
+            // tipo "0" + "16" = "016" em vez de somar 0 + 16 = 16
+            // por isso preciso converter antes de somar
+            somaPontos += parseInt(liEl.dataset.pontos);
+
+        })
+
+        // depois que o forEach terminou de passar em todo mundo,
+        // a somaPontos já tem o total. só mostrar no final
+        console.log(`O total de pontos do campeonato é: ${somaPontos}`);
+
+    </script>
+</body>
+</html>
